@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shihab's Saree House</title>
+  <meta name="description" content="বাংলাদেশের সেরা শাড়ির সংগ্রহ — কটন, সিল্ক, জামদানি, কাজী শাড়ি। অনলাইনে অর্ডার করুন।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --card:#111827;        /* gray-900 */
+      --muted:#94a3b8;       /* slate-400 */
+      --text:#e5e7eb;        /* gray-200 */
+      --brand:#22d3ee;       /* cyan-400 */
+      --brand-600:#0891b2;   /* cyan-700 */
+      --accent:#a78bfa;      /* violet-400 */
+      --ring: rgba(34, 211, 238, 0.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b1224 0%,#0f172a 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji"}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:16px}
+
+    /* Header */
+    .header{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.7);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(148,163,184,.15)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:38px;height:38px;border-radius:12px;background:radial-gradient(120px 60px at 30% 30%, var(--brand), transparent 60%), radial-gradient(100px 50px at 70% 70%, var(--accent), transparent 60%), #0b1020;box-shadow:0 10px 30px rgba(167,139,250,.25), inset 0 0 0 1px rgba(255,255,255,.06)}
+    .brand h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.2px}
+
+    .nav-actions{display:flex;gap:8px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid rgba(148,163,184,.25);background:#0a1224;box-shadow:0 6px 20px rgba(2,8,23,.35);color:var(--text);cursor:pointer}
+    .btn:hover{border-color:rgba(34,211,238,.6);box-shadow:0 10px 28px rgba(2,8,23,.55)}
+    .btn-primary{background:linear-gradient(180deg, rgba(34,211,238,.25), rgba(8,145,178,.25));border-color:rgba(34,211,238,.6)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:32px 0}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid rgba(148,163,184,.15);border-radius:28px;padding:28px;box-shadow:0 20px 60px rgba(2,8,23,.45)}
+    .hero h2{margin:0 0 10px;font-size:34px}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;border:1px dashed rgba(167,139,250,.7);color:#e9d5ff;font-size:12px;margin-bottom:12px}
+    .hero-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .hero-blob{height:160px;border-radius:22px;background:conic-gradient(from 180deg at 50% 50%, rgba(34,211,238,.35), rgba(167,139,250,.35), rgba(34,211,238,.35));border:1px solid rgba(148,163,184,.12);box-shadow:inset 0 0 40px rgba(34,211,238,.15)}
+
+    /* Filters */
+    .filters{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+    .input, select{padding:10px 12px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:#0b1224;color:var(--text);outline:none}
+    .input:focus, select:focus{box-shadow:0 0 0 4px var(--ring)}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+    .card{border-radius:22px;overflow:hidden;border:1px solid rgba(148,163,184,.15);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));box-shadow:0 16px 40px rgba(2,8,23,.4)}
+    .thumb{width:100%;height:190px;background:#0b1020;display:block}
+    .info{padding:14px}
+    .title{margin:0 0 6px;font-weight:600}
+    .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;margin-bottom:10px}
+    .chip{padding:4px 8px;border-radius:999px;border:1px solid rgba(148,163,184,.25);font-size:12px}
+    .price{font-weight:700}
+    .actions{display:flex;gap:8px}
+    .btn-sm{padding:8px 10px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:#0a1224;color:var(--text);cursor:pointer}
+    .btn-sm.primary{background:linear-gradient(180deg, rgba(34,211,238,.25), rgba(8,145,178,.25));border-color:rgba(34,211,238,.6)}
+
+    /* Cart modal */
+    .modal{position:fixed;inset:0;background:rgba(2,8,23,.7);display:none;align-items:center;justify-content:center;padding:16px}
+    .modal.open{display:flex}
+    .sheet{width:min(680px,96vw);max-height:86vh;overflow:auto;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03));border:1px solid rgba(148,163,184,.2);border-radius:24px;box-shadow:0 30px 80px rgba(2,8,23,.6)}
+    .sheet header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(148,163,184,.15)}
+    .sheet h3{margin:0}
+    .sheet .body{padding:16px}
+    .sheet footer{display:flex;align-items:center;justify-content:space-between;padding:16px;border-top:1px solid rgba(148,163,184,.15)}
+    .cart-row{display:grid;grid-template-columns:1fr 100px 110px 30px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed rgba(148,163,184,.15)}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin:40px 0;background:linear-gradient(180deg,rgba(8,145,178,.15),rgba(167,139,250,.12));border:1px solid rgba(148,163,184,.2);border-radius:24px;padding:20px}
+    .contact h3{margin:0 0 8px}
+    .contact p{color:var(--text)}
+
+    /* Footer */
+    footer{margin:26px 0 40px;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}.contact{grid-template-columns:1fr}}
+    @media (max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:460px){.grid{grid-template-columns:1fr}.nav{flex-wrap:wrap}.hero h2{font-size:26px}}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>Shihab's Saree House</h1>
+      </div>
+      <div class="nav-actions">
+        <input id="search" class="input" placeholder="সার্চ করুন: কটন, সিল্ক, জামদানি…" aria-label="পণ্যে সার্চ" />
+        <select id="filterType" aria-label="ধরন নির্বাচন">
+          <option value="">সব ধরন</option>
+          <option>কটন</option>
+          <option>সিল্ক</option>
+          <option>জামদানি</option>
+          <option>কাঁথা</option>
+          <option>খাদি</option>
+        </select>
+        <select id="filterColor" aria-label="রঙ নির্বাচন">
+          <option value="">সব রঙ</option>
+          <option>লাল</option>
+          <option>নীল</option>
+          <option>সবুজ</option>
+          <option>কালো</option>
+          <option>সাদা</option>
+          <option>ম্যারুন</option>
+        </select>
+        <select id="sort" aria-label="সোর্ট করুন">
+          <option value="">সোর্ট</option>
+          <option value="price_asc">দাম (কম থেকে বেশি)</option>
+          <option value="price_desc">দাম (বেশি থেকে কম)</option>
+          <option value="name_asc">নাম (A-Z)</option>
+        </select>
+        <button class="btn btn-primary" id="openCart">🛒 কার্ট <span id="cartCount" class="chip" aria-live="polite">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="container hero">
+    <div class="hero-card">
+      <span class="badge">নতুন কালেকশন · ফ্রী হোম ডেলিভারি*</span>
+      <h2>বাংলাদেশের সেরা <span style="color:var(--brand)">হ্যান্ডপিকড শাড়ি</span> — আপনার দরজায়</h2>
+      <p>কটন, সিল্ক, জামদানি, কাঁথা ও খাঁটি দেশী বয়ন। আজই দেখে নিন এবং অর্ডার করে ফেলুন।</p>
+      <div class="filters">
+        <button class="btn" id="quickJamdani">জামদানি দেখুন</button>
+        <button class="btn" id="quickSilk">সিল্ক দেখুন</button>
+        <button class="btn" id="quickSale">অফার প্রোডাক্ট</button>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-blob" aria-hidden="true"></div>
+      <div class="hero-blob" aria-hidden="true"></div>
+      <div class="hero-blob" aria-hidden="true"></div>
+      <div class="hero-blob" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <main class="container">
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </main>
+
+  <!-- Contact / CTA -->
+  <section class="container contact" id="contact">
+    <div>
+      <h3>যোগাযোগ ও অর্ডার</h3>
+      <p>যেকোনো কাস্টমাইজেশন অথবা পাইকারি অর্ডারের জন্য যোগাযোগ করুন।</p>
+      <ul style="list-style:none;padding:0;margin:10px 0;color:var(--muted)">
+        <li>📞 মোবাইল: <a href="tel:+8801700000000">+880 17 0000 0000</a></li>
+        <li>💬 WhatsApp: <a href="https://wa.me/8801700000000" target="_blank" rel="noopener">wa.me/8801700000000</a></li>
+        <li>📧 ইমেইল: <a href="mailto:orders@sareehouse.bd">orders@sareehouse.bd</a></li>
+        <li>📍 ঠিকানা: মিরপুর, ঢাকা</li>
+      </ul>
+      <p style="font-size:12px;color:var(--muted)">* ঢাকা সিটির ভিতরে ৩-৫ দিনের মধ্যে ডেলিভারি।
+    </div>
+    <form id="contactForm" class="hero-card" style="margin:0">
+      <label>আপনার নাম<br><input class="input" name="name" required></label><br><br>
+      <label>মোবাইল নম্বর<br><input class="input" name="phone" required></label><br><br>
+      <label>মেসেজ<br><textarea class="input" name="msg" rows="4" placeholder="যেমন: ২টা জামদানি চাই, লাল রঙ..." required></textarea></label><br><br>
+      <button class="btn btn-primary" type="submit">পাঠিয়ে দিন</button>
+      <p id="contactToast" style="margin-top:10px;color:var(--muted)"></p>
+    </form>
+  </section>
+
+  <footer class="container">
+    <small>© <span id="year"></span> Shihab's Saree House · সর্বস্বত্ব সংরক্ষিত</small>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="sheet">
+      <header>
+        <h3 id="cartTitle">আপনার কার্ট</h3>
+        <button class="btn-sm" id="closeCart">বন্ধ করুন ✕</button>
+      </header>
+      <div class="body">
+        <div id="cartItems"></div>
+        <p id="emptyCart" style="color:var(--muted)">কার্ট খালি। পণ্য যোগ করুন।</p>
+      </div>
+      <footer>
+        <strong>মোট: <span id="cartTotal">৳0</span></strong>
+        <div class="actions">
+          <button class="btn-sm" id="clearCart">কার্ট খালি</button>
+          <a id="checkoutBtn" class="btn-sm primary" href="#">WhatsApp এ অর্ডার</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+<script>
+// ==== Demo Data (আপনি চাইলে এখানে সহজে প্রোডাক্ট বাড়াতে/এডিট করতে পারবেন) ====
+const PRODUCTS = [
+  {id:1, name:'জামদানি রেড এলিগেন্স', type:'জামদানি', color:'লাল', price:5490, sku:'JMD-RED-01', sale:true},
+  {id:2, name:'খাঁটি সিল্ক নেভি ব্লু', type:'সিল্ক', color:'নীল', price:6990, sku:'SLK-NV-02'},
+  {id:3, name:'কটন ডেইলি কমফোর্ট', type:'কটন', color:'সাদা', price:1890, sku:'CTN-WH-11'},
+  {id:4, name:'ম্যাট ব্ল্যাক ক্লাসিক', type:'কাঁথা', color:'কালো', price:3290, sku:'KTH-BLK-04', sale:true},
+  {id:5, name:'ম্যারুন ফেস্টিভ সিল্ক', type:'সিল্ক', color:'ম্যারুন', price:7490, sku:'SLK-MRN-07'},
+  {id:6, name:'সবুজ গ্রেস জামদানি', type:'জামদানি', color:'সবুজ', price:5990, sku:'JMD-GRN-05'},
+  {id:7, name:'খাদি এলিগ্যান্স', type:'খাদি', color:'সাদা', price:2590, sku:'KHD-WH-03'},
+  {id:8, name:'নীল ড্রিম কটন', type:'কটন', color:'নীল', price:1990, sku:'CTN-NV-08'},
+];
+
+// Helper: SVG placeholder image
+function makeImg(seed){
+  const bg = ['#0ea5e9','#a78bfa','#f97316','#22d3ee','#ef4444','#10b981','#eab308'][seed % 7];
+  const svg = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='640' height='480'>\n  <defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='${bg}'/><stop offset='1' stop-color='#0b1020'/></linearGradient></defs>\n  <rect width='100%' height='100%' fill='url(#g)'/>\n  <circle cx='60' cy='60' r='40' fill='rgba(255,255,255,.15)'/>\n  <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Inter' font-size='28' fill='rgba(255,255,255,.85)'>Saree</text>\n</svg>`);
+  return `data:image/svg+xml,${svg}`;
+}
+
+// State
+let cart = JSON.parse(localStorage.getItem('cart')||'[]');
+
+// Render products
+function renderProducts(list){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  list.forEach((p,i)=>{
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.innerHTML = `
+      <img class="thumb" alt="${p.name}" src="${makeImg(i)}"/>
+      <div class="info">
+        <h4 class="title">${p.name}</h4>
+        <div class="meta"><span class="chip">${p.type}</span><span class="chip">${p.color}</span></div>
+        <div class="meta"><span class="price">৳${p.price.toLocaleString('bn-BD')}</span><span>SKU: ${p.sku}</span></div>
+        ${p.sale ? '<div class="chip" style="border-color:rgba(167,139,250,.6);color:#e9d5ff">অফার</div>' : ''}
+        <div class="actions" style="margin-top:10px">
+          <button class="btn-sm primary" aria-label="কার্টে যোগ করুন" onclick='addToCart(${p.id})'>কার্টে যোগ</button>
+          <button class="btn-sm" onclick='buyNow(${p.id})'>এখনই কিনুন</button>
+        </div>
+      </div>`;
+    grid.appendChild(el);
+  });
+}
+
+function addToCart(id){
+  const item = PRODUCTS.find(p=>p.id===id);
+  const found = cart.find(x=>x.id===id);
+  if(found){found.qty+=1;} else {cart.push({...item, qty:1});}
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function buyNow(id){
+  addToCart(id);
+  openCart();
+}
+
+function updateCartBadge(){
+  const count = cart.reduce((n,i)=>n+i.qty,0);
+  document.getElementById('cartCount').textContent = count;
+}
+
+function openCart(){
+  document.getElementById('cartModal').classList.add('open');
+  renderCart();
+}
+function closeCart(){
+  document.getElementById('cartModal').classList.remove('open');
+}
+
+function renderCart(){
+  const wrap = document.getElementById('cartItems');
+  const empty = document.getElementById('emptyCart');
+  wrap.innerHTML='';
+  if(cart.length===0){empty.style.display='block';}
+  else{
+    empty.style.display='none';
+    cart.forEach((it,idx)=>{
+      const row = document.createElement('div');
+      row.className = 'cart-row';
+      row.innerHTML = `
+        <div><strong>${it.name}</strong><div style='color:var(--muted);font-size:12px'>${it.type} · ${it.color}</div></div>
+        <div>৳${it.price.toLocaleString('bn-BD')}</div>
+        <div>
+          <button class='btn-sm' onclick='decQty(${idx})'>−</button>
+          <span style='display:inline-block;width:28px;text-align:center'>${it.qty}</span>
+          <button class='btn-sm' onclick='incQty(${idx})'>+</button>
+        </div>
+        <button class='btn-sm' title='রিমুভ' onclick='removeItem(${idx})'>✕</button>`;
+      wrap.appendChild(row);
+    });
+  }
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cartTotal').textContent = '৳'+ total.toLocaleString('bn-BD');
+  // Build WhatsApp checkout link
+  const text = encodeURIComponent(cart.map(i=>`${i.name} x${i.qty} = ৳${(i.price*i.qty).toLocaleString('bn-BD')}`).join('%0A')+`%0Aমোট: ৳${total.toLocaleString('bn-BD')}`);
+  document.getElementById('checkoutBtn').href = `https://wa.me/8801700000000?text=${text}`;
+}
+
+function incQty(i){cart[i].qty++; saveCart();}
+function decQty(i){cart[i].qty = Math.max(0, cart[i].qty-1); if(cart[i].qty===0) cart.splice(i,1); saveCart();}
+function removeItem(i){cart.splice(i,1); saveCart();}
+function clearCart(){cart=[]; saveCart();}
+function saveCart(){localStorage.setItem('cart', JSON.stringify(cart)); updateCartBadge(); renderCart();}
+
+// Filters, search, sort
+function applyFilters(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const t = document.getElementById('filterType').value;
+  const c = document.getElementById('filterColor').value;
+  const s = document.getElementById('sort').value;
+  let list = PRODUCTS.filter(p=>
+    (!t || p.type===t) && (!c || p.color===c) && (!q || p.name.toLowerCase().includes(q))
+  );
+  if(s==='price_asc') list.sort((a,b)=>a.price-b.price);
+  if(s==='price_desc') list.sort((a,b)=>b.price-a.price);
+  if(s==='name_asc') list.sort((a,b)=>a.name.localeCompare(b.name));
+  renderProducts(list);
+}
+
+// Quick filters
+document.getElementById('quickJamdani').onclick = ()=>{document.getElementById('filterType').value='জামদানি'; applyFilters();};
+document.getElementById('quickSilk').onclick = ()=>{document.getElementById('filterType').value='সিল্ক'; applyFilters();};
+document.getElementById('quickSale').onclick = ()=>{renderProducts(PRODUCTS.filter(p=>p.sale));};
+
+// Events
+['search','filterType','filterColor','sort'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', applyFilters);
+  document.getElementById(id).addEventListener('change', applyFilters);
+});
+
+document.getElementById('openCart').onclick = openCart;
+
+document.getElementById('closeCart').onclick = closeCart;
+
+document.getElementById('clearCart').onclick = clearCart;
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Contact form (demo only)
+document.getElementById('contactForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  document.getElementById('contactToast').textContent = `ধন্যবাদ, ${data.name}! আমরা শীঘ্রই যোগাযোগ করবো।`;
+  e.target.reset();
+});
+
+// Init
+applyFilters();
+updateCartBadge();
+</script>
+</body>
+</html>
